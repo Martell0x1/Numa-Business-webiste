@@ -1,30 +1,24 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import ProblemSection from './components/ProblemSection'
-import IntroducingNuma from './components/IntroducingNuma'
-import HowItWorks from './components/HowItWorks'
-import FeaturesSection from './components/FeaturesSection'
-import NumaExperience from './components/NumaExperience'
-import AboutSection from './components/AboutSection'
-import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
+import Home from './pages/Home'
+import About from './pages/About'
 import './App.css'
+
+const rawBase = import.meta.env.BASE_URL || '/'
+const basename = rawBase === '/' ? undefined : rawBase.replace(/\/$/, '')
 
 export default function App() {
   return (
-    <>
+    <BrowserRouter basename={basename}>
       <Navbar />
       <main>
-        <Hero />
-        <ProblemSection />
-        <IntroducingNuma />
-        <HowItWorks />
-        <FeaturesSection />
-        <NumaExperience />
-        <AboutSection />
-        <FinalCTA />
-        <Footer />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+        </Routes>
       </main>
-    </>
+      <Footer />
+    </BrowserRouter>
   )
 }

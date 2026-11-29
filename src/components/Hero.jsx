@@ -181,15 +181,17 @@ export default function Hero() {
     if (!entered) return
 
     if (reducedMotion) {
-      setToasts(
-        [0, 2, 5].map((slotIdx, i) => ({
-          id: `static-${i}`,
-          insight: INSIGHTS[i * 3],
-          slot: SLOTS[slotIdx],
-          phase: 'shown',
-        }))
-      )
-      return
+      const staticToasts = [0, 2, 5].map((slotIdx, i) => ({
+        id: `static-${i}`,
+        insight: INSIGHTS[i * 3],
+        slot: SLOTS[slotIdx],
+        phase: 'shown',
+      }))
+      const id = requestAnimationFrame(() => {
+        toastsRef.current = staticToasts
+        setToasts(staticToasts)
+      })
+      return () => cancelAnimationFrame(id)
     }
 
     let cancelled = false

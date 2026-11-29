@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}assets/numa.jpeg`
@@ -7,23 +8,24 @@ const NAV_GROUPS = [
   {
     title: 'Product',
     items: [
-      { label: 'How It Works', href: '#how-it-works' },
-      { label: 'Features', href: '#features' },
-      { label: 'Experience', href: '#experience' },
+      { label: 'How It Works', to: '/#how-it-works' },
+      { label: 'Features', to: '/#features' },
+      { label: 'Experience', to: '/#experience' },
     ],
   },
   {
     title: 'About',
     items: [
-      { label: 'Our Story', href: '#about' },
-      { label: 'Introducing Numa', href: '#introducing' },
-      { label: 'The Challenge', href: '#problem' },
+      { label: 'Our Team', to: '/about' },
+      { label: 'Introducing Numa', to: '/#introducing' },
+      { label: 'The Challenge', to: '/#problem' },
     ],
   },
   {
     title: 'Company',
     items: [
-      { label: 'Contact', href: '#contact' },
+      { label: 'Contact', to: '/#contact' },
+      { label: 'Social', to: '/about#social' },
     ],
   },
 ]
@@ -40,9 +42,9 @@ export default function Footer() {
     <footer className="footer" id="contact" aria-label="Footer">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <a href="#hero" className="logo-link" aria-label="Numa Home">
+          <Link to="/" className="logo-link" aria-label="Numa Home">
             <img src={LOGO_SRC} alt="Numa" className="logo-img" width="120" height="40" />
-          </a>
+          </Link>
           <p className="footer-desc">
             Intelligent infant monitoring built around care, responsibility,
             and peace of mind.
@@ -56,7 +58,7 @@ export default function Footer() {
               <ul>
                 {group.items.map((item) => (
                   <li key={item.label}>
-                    <a href={item.href}>{item.label}</a>
+                    <Link to={item.to}>{item.label}</Link>
                   </li>
                 ))}
               </ul>
