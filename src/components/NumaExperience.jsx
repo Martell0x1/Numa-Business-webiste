@@ -36,7 +36,8 @@ export default function NumaExperience() {
           <h2>The Numa experience</h2>
           <p>
             See how Numa fits into your daily routine — from the nursery
-            to wherever you are in the home.
+            to wherever you are in the home. You can contact with doctor
+            when you need guidance, so care stays connected beyond the nursery.
           </p>
         </div>
 

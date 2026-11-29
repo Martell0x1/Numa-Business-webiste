@@ -1,0 +1,71 @@
+.guardian-eye {
+  position: relative;
+  width: min(100%, 460px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.guardian-eye-stage {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.guardian-status {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  background: rgba(250, 249, 246, 0.94);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  z-index: 6;
+  white-space: nowrap;
+}
+
+.guardian-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-forest);
+  box-shadow: 0 0 10px var(--color-forest);
+  animation: guardianPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes guardianPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.guardian-eye.is-reduced .guardian-status-dot {
+  animation: none;
+}
+
+@media (max-width: 720px) {
+  .guardian-eye {
+    width: min(100%, 360px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guardian-status-dot {
+    animation: none;
+  }
+}

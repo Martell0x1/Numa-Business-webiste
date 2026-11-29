@@ -3,54 +3,72 @@ import { Link } from 'react-router-dom'
 import { useReveal } from '../hooks/useReveal'
 import './About.css'
 
+const asset = (file) => `${import.meta.env.BASE_URL}assets/${encodeURI(file)}`
+
 const TEAM = [
   {
-    name: 'Marwan Mohamed',
+    name: 'Marawan Zein',
     roles: ['Backend Developer', 'IoT', 'DevOps'],
-    initials: 'MM',
+    initials: 'MZ',
     tone: 'forest',
+    photo: asset('marwan-zein.jpg'),
+    linkedin: 'https://www.linkedin.com/in/marawan-zein/',
   },
   {
-    name: 'Mohamed Akram',
+    name: 'Mohamed Akram Ali',
     roles: ['AI Engineer'],
     initials: 'MA',
     tone: 'sand',
+    photo: asset('Mohamed Akram Ali.jpg'),
+    linkedin: 'https://www.linkedin.com/in/mohamed-akram-ali/',
   },
   {
-    name: 'Khalid Nabil',
+    name: 'Khaled Nabil',
     roles: ['AI Engineer'],
     initials: 'KN',
     tone: 'mist',
+    photo: asset('Khaled Nabil Fathy Mohamed .jpeg'),
+    linkedin: 'https://www.linkedin.com/in/khaled-nabil619/',
   },
   {
-    name: 'Loubid Alboghdady',
+    name: 'Loubid Al Boghdady',
     roles: ['AI Engineer', 'Flutter Developer'],
     initials: 'LA',
     tone: 'forest',
+    photo: asset('Loubid Alboghdady.jpg'),
+    linkedin: 'https://www.linkedin.com/in/loubid-alboghdady-5657b935a/',
   },
   {
-    name: 'Omar Mohamed',
+    name: 'Omar',
     roles: ['Backend Developer', 'DevOps'],
     initials: 'OM',
     tone: 'sand',
+    photo: asset('Omar Mohamed.jpg'),
+    linkedin: 'https://www.linkedin.com/in/omarioooo/',
   },
   {
     name: 'Yahya Zakaria',
     roles: ['Data Engineer'],
     initials: 'YZ',
     tone: 'mist',
+    photo: asset('Yahya Mahmoud Zakaria.jpg'),
+    linkedin: 'https://www.linkedin.com/in/yahya-zakaria-82419621a/',
   },
   {
-    name: 'Mostafa Ashraf',
+    name: 'Mustafa Ashraf Saad',
     roles: ['Front End Developer'],
     initials: 'MS',
     tone: 'forest',
+    photo: asset('mostafa_ashraf.jpeg'),
+    linkedin: 'https://www.linkedin.com/in/mustafaashrafsaad/',
   },
   {
-    name: 'Moghazy',
+    name: 'Muhammed Moghazy',
     roles: ['Media', 'Testing'],
     initials: 'MG',
     tone: 'sand',
+    photo: asset('Muhammed Moghazy.png'),
+    linkedin: 'https://www.linkedin.com/in/muhammed-moghazy-68316129b/',
   },
 ]
 
@@ -109,6 +127,21 @@ function SocialIcon({ name }) {
   )
 }
 
+function MemberPhoto({ member }) {
+  if (member.photo) {
+    return (
+      <img
+        src={member.photo}
+        alt=""
+        className="team-photo-img"
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+  return <span className="team-initials">{member.initials}</span>
+}
+
 export default function About() {
   const [heroOpacity, setHeroOpacity] = useState(1)
   const [heroScale, setHeroScale] = useState(1)
@@ -152,7 +185,11 @@ export default function About() {
                   key={member.name}
                   className={`about-hero-tile tone-${member.tone}`}
                 >
-                  <span>{member.initials}</span>
+                  {member.photo ? (
+                    <img src={member.photo} alt="" className="about-hero-tile-img" />
+                  ) : (
+                    <span>{member.initials}</span>
+                  )}
                 </div>
               ))}
             </div>
@@ -196,12 +233,16 @@ export default function About() {
 
           <div className="team-grid reveal" ref={teamRef}>
             {TEAM.map((member, idx) => (
-              <article
+              <a
                 key={member.name}
+                href={member.linkedin}
                 className={`team-card reveal-delay-${(idx % 6) + 1} tone-${member.tone}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${member.name} on LinkedIn`}
               >
                 <div className="team-photo" aria-hidden="true">
-                  <span className="team-initials">{member.initials}</span>
+                  <MemberPhoto member={member} />
                   <span className="team-photo-ring" />
                 </div>
                 <div className="team-body">
@@ -212,7 +253,7 @@ export default function About() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>

@@ -31,7 +31,7 @@ const NAV_GROUPS = [
 ]
 
 const CONTACT = {
-  email: 'hello@numa.example',
+  email: 'numastrap@gmail.com',
   location: 'Numa Infant Care',
 }
 

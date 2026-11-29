@@ -1,0 +1,438 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NUMA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Montserrat:wght@200;300;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: dark hero stage (headline left, living eye right) -> About + how it works -> Team arches -> Product "coming soon" -> footer link row.
+   Dark-first palette in cyan + amber, the same two colours as the boot-sequence animation. */
+:root {
+  --bg: #070b10;
+  --surface: #0d141c;
+  --surface-2: #131e29;
+  --line: rgba(150, 190, 210, 0.16);
+  --fg: #e6edf2;
+  --muted: #92a2ae;
+  --cyan: #46d7eb;
+  --amber: #ff9828;
+  --on-accent: #04141a;
+  --glow: rgba(70, 215, 235, 0.14);
+  /* the hero is a dark stage in both themes */
+  --stage: #05080c;
+  --stage-fg: #eaf1f5;
+  --stage-muted: #8fa0ac;
+  --stage-line: rgba(150, 200, 220, 0.18);
+  --display: "Montserrat", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f7f9; --surface: #ffffff; --surface-2: #e8eff3; --line: rgba(20, 50, 70, 0.14);
+    --fg: #0a1620; --muted: #4f6270; --cyan: #08788c; --amber: #b85600; --on-accent: #ffffff;
+    --glow: rgba(8, 120, 140, 0.10); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f3f7f9; --surface: #ffffff; --surface-2: #e8eff3; --line: rgba(20, 50, 70, 0.14);
+  --fg: #0a1620; --muted: #4f6270; --cyan: #08788c; --amber: #b85600; --on-accent: #ffffff;
+  --glow: rgba(8, 120, 140, 0.10); color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.65 var(--body); -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.wrap {
+  max-width: 1120px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.label { font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
+.mark { width: 1em; height: 1em; display: inline-block; flex: none; }
+
+/* ---------------------------------------------------------------- hero */
+.hero { background: var(--stage); color: var(--stage-fg); position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 78% 48%, rgba(70, 215, 235, 0.16), transparent 70%),
+    radial-gradient(40% 50% at 12% 100%, rgba(255, 152, 40, 0.07), transparent 70%);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; position: relative; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 300 20px/1 var(--display); letter-spacing: .34em; font-size: 20px; }
+.brand .mark { font-size: 30px; }
+.nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav a.l { display: inline-block; padding: 10px 14px; text-decoration: none; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--stage-muted); border-radius: 999px; }
+.nav a.l:hover { color: var(--stage-fg); background: rgba(70, 215, 235, 0.10); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: center; padding-block: 28px 76px; position: relative; }
+.hero h1 { font-weight: 200; font-size: clamp(2.6rem, 6.2vw, 5rem); line-height: 1.04; letter-spacing: -.01em; margin-top: 20px; }
+.hero h1 b { font-weight: 500; background: linear-gradient(100deg, var(--cyan), #9be8f3 55%, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lede { margin-top: 22px; max-width: 46ch; color: var(--stage-muted); font-size: 1.08rem; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; text-decoration: none; font: 600 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--stage-line); color: var(--stage-fg); }
+.btn.solid { background: var(--cyan); color: #04141a; border-color: var(--cyan); }
+.btn.solid:hover { background: #8aeaf6; }
+.btn.ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+.boot { margin-top: 34px; font: 400 12px/1.85 var(--mono); color: var(--stage-muted); padding-left: 14px; border-left: 1px solid var(--stage-line); }
+.boot .ok { color: #78eb82; } .boot .init { color: var(--cyan); } .boot .warn { color: var(--amber); }
+.boot .cur { display: inline-block; width: 7px; height: 13px; background: var(--amber); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.eye-box { position: relative; width: 100%; aspect-ratio: 1.55; max-width: 100%; }
+#eye { width: 100%; height: 100%; display: block; }
+.eye-cap { position: absolute; left: 0; right: 0; bottom: -4px; text-align: center; font: 400 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--stage-muted); }
+
+/* ---------------------------------------------------------------- sections */
+section { padding-block: 92px; }
+.head { display: grid; gap: 14px; max-width: 700px; }
+.head h2 { font-weight: 300; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; }
+.head p { color: var(--muted); }
+
+.about-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 52px; border-top: 1px solid var(--line); }
+.val { padding: 26px 22px 8px 0; display: grid; gap: 10px; align-content: start; }
+.val + .val { padding-left: 22px; border-left: 1px solid var(--line); }
+.val h3 { font-weight: 500; font-size: 1.02rem; letter-spacing: .01em; }
+.val p { color: var(--muted); font-size: .95rem; }
+.val .label { color: var(--amber); }
+
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 64px; counter-reset: step; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 26px; display: grid; gap: 10px; align-content: start; position: relative; }
+.step .label::before { counter-increment: step; content: "Step " counter(step) " / "; color: var(--muted); }
+.step h3 { font-weight: 500; font-size: 1.3rem; }
+.step p { color: var(--muted); font-size: .95rem; }
+.step + .step::after { content: ""; position: absolute; left: -17px; top: 50%; width: 17px; height: 1px; background: var(--cyan); }
+
+.team-sec { background: var(--surface); border-block: 1px solid var(--line); }
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; margin-top: 56px; }
+.person { display: grid; gap: 16px; justify-items: start; align-content: start; }
+.photo { width: 100%; aspect-ratio: 4 / 5; border-radius: 999px 999px 10px 10px; overflow: hidden; background: linear-gradient(170deg, var(--surface-2), var(--bg)); border: 1px solid var(--line); position: relative; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.person h3 { font-weight: 500; font-size: 1.15rem; }
+.person .role { font: 400 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.in { display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px 9px 9px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font: 600 12px/1 var(--display); letter-spacing: .06em; }
+.in i { font-style: normal; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: var(--cyan); color: var(--on-accent); font: 600 12px/1 var(--display); letter-spacing: 0; }
+.in:hover { border-color: var(--cyan); color: var(--cyan); }
+
+.prod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.soon { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid var(--amber); color: var(--amber); border-radius: 999px; font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; justify-self: start; }
+.soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--amber) 60%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+.prod .text { display: grid; gap: 22px; }
+.prod h2 { font-weight: 300; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; }
+.prod .text > p { color: var(--muted); max-width: 48ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.chips li { padding: 9px 14px; border-radius: 999px; border: 1px dashed var(--line); color: var(--muted); font: 400 12px/1 var(--mono); letter-spacing: .06em; }
+.device { position: relative; border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(70% 70% at 50% 45%, var(--glow), transparent 72%), var(--surface); padding: 28px 20px 18px; }
+.device svg { width: 100%; height: auto; display: block; }
+.device .tag { position: absolute; top: 14px; left: 16px; }
+.lens-ring { transform-origin: 250px 190px; animation: ring 5s ease-in-out infinite; }
+@keyframes ring { 0%, 100% { opacity: .5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+
+footer { border-top: 1px solid var(--line); padding-block: 44px 56px; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.foot .brand { color: var(--fg); }
+.foot .tagline { font: 300 14px/1 var(--display); letter-spacing: .24em; color: var(--muted); text-transform: uppercase; }
+.foot nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.foot small { display: block; width: 100%; color: var(--muted); font: 400 12px/1.5 var(--mono); letter-spacing: .04em; }
+
+@media (max-width: 940px) {
+  .hero-grid { grid-template-columns: 1fr; padding-block: 12px 56px; }
+  .eye-box { order: -1; }
+  .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .val:nth-child(3) { padding-left: 0; border-left: 0; }
+  .val:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 18px; }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prod { grid-template-columns: 1fr; gap: 36px; }
+  .flow { grid-template-columns: 1fr; }
+  .step + .step::after { left: 50%; top: -17px; width: 1px; height: 17px; }
+}
+@media (max-width: 520px) {
+  section { padding-block: 64px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .val, .val + .val { padding: 22px 0 8px; border-left: 0; }
+  .val + .val { border-top: 1px solid var(--line); margin-top: 8px; }
+  .team { gap: 32px 14px; }
+  .btn { padding: 13px 18px; }
+  .nav ul { margin-left: -14px; }
+}
+</style>
+
+<!-- NUMA mark. Replace this one <symbol> with the final logo and every logo on the page updates. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="numa-mark" viewBox="0 0 48 48">
+    <path d="M3 24C11 9 37 9 45 24C37 39 11 39 3 24Z" fill="none" style="stroke: var(--cyan)" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="24" cy="24" r="9.5" style="fill: var(--amber)"/>
+    <circle cx="24" cy="24" r="4.6" fill="#05080c"/>
+    <circle cx="27.4" cy="20.6" r="1.7" fill="#fff" opacity=".9"/>
+  </symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="NUMA home"><svg class="mark" aria-hidden="true"><use href="#numa-mark"/></svg>NUMA</a>
+      <ul>
+        <li><a class="l" href="#about">About</a></li>
+        <li><a class="l" href="#team">Team</a></li>
+        <li><a class="l" href="#product">Product</a></li>
+      </ul>
+    </div>
+    <div class="hero-grid" id="top">
+      <div>
+        <span class="label">NUMA // AI child health monitoring</span>
+        <h1>You are in <b>our eyes.</b></h1>
+        <p class="lede">NUMA is an AI-powered monitor that watches over a baby's breathing, heart rate, sleep and movement, and tells you the moment something looks wrong.</p>
+        <div class="cta">
+          <a class="btn solid" href="#team">Meet the team</a>
+          <a class="btn ghost" href="#product">See the product</a>
+        </div>
+        <div class="boot" aria-hidden="true">
+          <div><span class="ok">[  OK  ]</span> secure enclave online</div>
+          <div><span class="init">[ INIT ]</span> waking neural core ...</div>
+          <div><span class="warn">[ SOON ]</span> first monitor in development <span class="cur"></span></div>
+        </div>
+      </div>
+      <div class="eye-box">
+        <canvas id="eye" aria-label="An animated eye that follows your cursor" role="img"></canvas>
+        <div class="eye-cap">Move your cursor. It is watching.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">About NUMA</span>
+      <h2>Care that never looks away.</h2>
+      <p>Parents cannot watch a sleeping child every second. NUMA does, using wearable biometrics, computer vision and AI that runs on the device itself. Care. Monitor. Grow.</p>
+    </div>
+    <div class="about-grid">
+      <div class="val"><span class="label">Always on</span><h3>Continuous monitoring</h3><p>Vitals, sleep and movement tracked around the clock, not in snapshots.</p></div>
+      <div class="val"><span class="label">Early</span><h3>Proactive protection</h3><p>Changes are flagged as they begin, so you can act before a problem grows.</p></div>
+      <div class="val"><span class="label">Human</span><h3>Warmth and empathy</h3><p>Built around families. Calm alerts, plain language, no alarm fatigue.</p></div>
+      <div class="val"><span class="label">Linked</span><h3>Seamless connectivity</h3><p>The monitor, the wearable and your phone work as one system.</p></div>
+    </div>
+    <div class="flow">
+      <div class="step"><span class="label">Sense</span><h3>Wearable and camera</h3><p>Biometric signals from the wearable and what the camera sees, together.</p></div>
+      <div class="step"><span class="label">Understand</span><h3>AI on the device</h3><p>Edge AI reads the signals locally, so processing stays close to the baby.</p></div>
+      <div class="step"><span class="label">Alert</span><h3>Tell the family</h3><p>You hear about it when it matters, with clear information about what changed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="team-sec">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">The team</span>
+      <h2>The people behind NUMA.</h2>
+      <p>Students and builders working on one question: how do we keep small children safer?</p>
+    </div>
+    <div class="team" id="teamGrid"></div>
+  </div>
+</section>
+
+<section id="product">
+  <div class="wrap prod">
+    <div class="text">
+      <span class="soon">Coming soon</span>
+      <h2>The NUMA monitor.</h2>
+      <p>A bedside monitor and a soft wearable, designed to work together. We are still building and testing, and we will share the first look here and on LinkedIn as soon as it is ready.</p>
+      <ul class="chips" aria-label="Planned features">
+        <li>Wearable vitals</li><li>Camera-based sleep and motion</li><li>On-device AI</li><li>Parent app</li>
+      </ul>
+      <div><a class="in" href="https://www.linkedin.com/company/numa" target="_blank" rel="noopener"><i>in</i>Follow NUMA on LinkedIn</a></div>
+    </div>
+    <div class="device" aria-label="Concept drawing of the NUMA monitor">
+      <span class="label tag">Concept</span>
+      <svg viewBox="0 0 500 400" role="img" aria-label="Concept drawing: a bedside monitor with an eye-shaped lens and a wearable band">
+        <ellipse cx="250" cy="352" rx="150" ry="14" style="fill: var(--cyan)" opacity=".10"/>
+        <rect x="205" y="300" width="90" height="38" rx="10" style="fill: var(--surface-2); stroke: var(--line)"/>
+        <rect x="70" y="60" width="360" height="250" rx="46" style="fill: var(--surface-2); stroke: var(--line)" stroke-width="2"/>
+        <rect x="92" y="82" width="316" height="206" rx="32" fill="#05080c"/>
+        <g class="lens-ring"><circle cx="250" cy="190" r="86" fill="none" style="stroke: var(--cyan)" stroke-width="1.6" stroke-dasharray="5 9"/></g>
+        <path d="M150 190C180 140 320 140 350 190C320 240 180 240 150 190Z" fill="none" style="stroke: var(--cyan)" stroke-width="2.4"/>
+        <circle cx="250" cy="190" r="38" style="fill: var(--amber)"/>
+        <circle cx="250" cy="190" r="17" fill="#000"/>
+        <circle cx="262" cy="178" r="6" fill="#fff" opacity=".9"/>
+        <circle cx="388" cy="104" r="5" style="fill: var(--cyan)"/>
+        <g transform="translate(392 270) rotate(-14)">
+          <rect x="0" y="0" width="86" height="34" rx="17" style="fill: var(--surface-2); stroke: var(--line)" stroke-width="2"/>
+          <rect x="30" y="7" width="26" height="20" rx="7" fill="#05080c"/>
+          <circle cx="43" cy="17" r="4" style="fill: var(--amber)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#numa-mark"/></svg>NUMA</a>
+    <span class="tagline">Care. Monitor. Grow.</span>
+    <nav aria-label="NUMA links">
+      <a class="in" href="https://www.linkedin.com/company/numa" target="_blank" rel="noopener"><i>in</i>LinkedIn</a>
+    </nav>
+    <small>&copy; 2026 NUMA. Product in development.</small>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   EDIT HERE: team members. photo: path or data URI of a portrait (4:5 works best).
+   linkedin: the person's LinkedIn profile URL. Empty photo shows a silhouette.
+   ================================================================ */
+const TEAM = [
+  { name: 'Team member name', role: 'Role', photo: '', linkedin: 'https://www.linkedin.com/in/your-handle' },
+  { name: 'Team member name', role: 'Role', photo: '', linkedin: 'https://www.linkedin.com/in/your-handle' },
+  { name: 'Team member name', role: 'Role', photo: '', linkedin: 'https://www.linkedin.com/in/your-handle' },
+  { name: 'Team member name', role: 'Role', photo: '', linkedin: 'https://www.linkedin.com/in/your-handle' }
+];
+
+(function renderTeam() {
+  const grid = document.getElementById('teamGrid');
+  const silhouette = '<svg viewBox="0 0 100 125" aria-hidden="true"><circle cx="50" cy="52" r="19" style="fill: var(--line)"/><path d="M12 125C12 92 30 78 50 78s38 14 38 47Z" style="fill: var(--line)"/></svg>';
+  grid.innerHTML = TEAM.map(p => {
+    const img = p.photo ? '<img src="' + p.photo + '" alt="Portrait of ' + p.name + '">' : silhouette;
+    return '<article class="person"><div class="photo">' + img + '</div>' +
+      '<div><h3>' + p.name + '</h3><div class="role">' + p.role + '</div></div>' +
+      '<a class="in" href="' + p.linkedin + '" target="_blank" rel="noopener"><i>in</i>LinkedIn</a></article>';
+  }).join('');
+})();
+
+/* ================================================================
+   Hero eye: drawn live, follows the cursor, blinks on its own.
+   ================================================================ */
+(function eye() {
+  const cv = document.getElementById('eye'), g = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NX = 72, EX = Array.from({ length: NX }, (_, k) => -1 + 2 * k / (NX - 1));
+  const up = new Float32Array(NX), low = new Float32Array(NX), upO = new Float32Array(NX), low0 = new Float32Array(NX);
+  let seed = 11; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const fibre = Array.from({ length: 120 }, () => ({ a: rnd() * 6.2832, r0: rnd() * .25, r1: .55 + rnd() * .45, l: rnd() < .55 }));
+  let W = 0, H = 0, S = 1, tx = 0, ty = 0, gx = 0, gy = 0, nextBlink = 1.8, blinkAt = -9;
+  const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+
+  function size() {
+    const r = cv.getBoundingClientRect(); S = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+  }
+  function curve(ys, rev) {
+    if (!rev) { g.moveTo(EX[0], ys[0]); for (let k = 1; k < NX; k++) g.lineTo(EX[k], ys[k]); }
+    else for (let k = NX - 1; k >= 0; k--) g.lineTo(EX[k], ys[k]);
+  }
+  function draw(t) {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+    const p = (t - blinkAt) / 0.3; let open = 1;
+    if (p >= 0 && p <= 1) open = 1 - (p < 0.4 ? ease(p / 0.4) : 1 - ease((p - 0.4) / 0.6));
+    const dil = 1 + 0.06 * Math.sin(t * 1.3), Rp = 0.165 * dil, Ri = 0.40;
+    const sc = S * W * 0.47;
+    g.setTransform(sc, 0, 0, -sc, S * W / 2, S * H / 2);
+    for (let k = 0; k < NX; k++) {
+      const x = EX[k], kk = Math.max(0, 1 - x * x);
+      upO[k] = 0.50 * Math.pow(kk, 0.9) * (1 - 0.12 * x); low0[k] = -0.31 * kk;
+      low[k] = low0[k] + 0.10 * (1 - open) * kk; up[k] = low[k] + (upO[k] - low[k]) * open;
+    }
+    // halo
+    g.save(); g.scale(1, 0.5);
+    const hg = g.createRadialGradient(0, 0, 0.1, 0, 0, 1.3);
+    hg.addColorStop(0, 'rgba(70,215,235,0.18)'); hg.addColorStop(1, 'rgba(70,215,235,0)');
+    g.fillStyle = hg; g.fillRect(-1.4, -1.4, 2.8, 2.8); g.restore();
+    if (open < 0.995) {
+      g.fillStyle = 'rgba(14,23,30,0.95)';
+      g.beginPath(); curve(upO, false); curve(up, true); g.closePath(); g.fill();
+      g.beginPath(); curve(low, false); curve(low0, true); g.closePath(); g.fill();
+    }
+    g.save(); g.beginPath(); curve(up, false); curve(low, true); g.closePath(); g.clip();
+    const sg = g.createLinearGradient(-1, 0, 1, 0);
+    sg.addColorStop(0, '#6e4d55'); sg.addColorStop(0.22, '#7f9aa4'); sg.addColorStop(0.5, '#a7c5ce'); sg.addColorStop(0.78, '#7f9aa4'); sg.addColorStop(1, '#6e4d55');
+    g.fillStyle = sg; g.fillRect(-1.1, -0.7, 2.2, 1.4);
+    g.save(); g.scale(1, 0.62);
+    const sph = g.createRadialGradient(0, 0, 0.45, 0, 0, 1.12);
+    sph.addColorStop(0, 'rgba(0,0,0,0)'); sph.addColorStop(1, 'rgba(0,0,0,0.62)');
+    g.fillStyle = sph; g.fillRect(-1.2, -1.2, 2.4, 2.4); g.restore();
+
+    const ix = 0.34 * gx, iy = 0.075 * gy;
+    g.save(); g.translate(ix, iy); g.scale(1 - 0.10 * Math.abs(gx), 1);
+    const ig = g.createRadialGradient(0, 0, Rp * 0.9, 0, 0, Ri);
+    ig.addColorStop(0, '#e0801c'); ig.addColorStop(0.16, '#ffa032'); ig.addColorStop(0.36, '#c99a3e');
+    ig.addColorStop(0.52, '#4fb4a0'); ig.addColorStop(0.72, '#1ea9bd'); ig.addColorStop(0.9, '#127d92');
+    ig.addColorStop(0.97, '#082c3a'); ig.addColorStop(1, '#03121b');
+    g.fillStyle = ig; g.beginPath(); g.arc(0, 0, Ri, 0, 6.2832); g.fill();
+    g.lineWidth = 0.0042;
+    for (const light of [true, false]) {
+      g.beginPath();
+      for (const f of fibre) {
+        if (f.l !== light) continue;
+        const r0 = Rp + (Ri - Rp) * f.r0, r1 = Rp + (Ri - Rp) * f.r1, c = Math.cos(f.a), s = Math.sin(f.a);
+        g.moveTo(c * r0, s * r0); g.lineTo(c * r1, s * r1);
+      }
+      g.strokeStyle = light ? 'rgba(255,235,190,0.30)' : 'rgba(0,15,25,0.34)'; g.stroke();
+    }
+    g.strokeStyle = 'rgba(255,170,60,0.30)'; g.lineWidth = 0.018;
+    g.beginPath(); g.arc(0, 0, Rp + (Ri - Rp) * 0.30, 0, 6.2832); g.stroke();
+    const pg = g.createRadialGradient(0, 0, 0, 0, 0, Rp + 0.012), pe = Math.max(0.01, (Rp - 0.012) / (Rp + 0.012));
+    pg.addColorStop(0, '#000'); pg.addColorStop(pe, '#000'); pg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = pg; g.beginPath(); g.arc(0, 0, Rp + 0.012, 0, 6.2832); g.fill();
+    g.save(); g.rotate(t * 0.12);
+    g.strokeStyle = 'rgba(80,235,255,0.55)'; g.lineWidth = 0.012; g.setLineDash([0.035, 0.05]);
+    g.beginPath(); g.arc(0, 0, 1.10 * Ri, 0, 6.2832); g.stroke(); g.setLineDash([]); g.restore();
+    g.save(); g.rotate(-t * 0.18);
+    g.strokeStyle = 'rgba(255,160,50,0.55)'; g.lineWidth = 0.010; g.setLineDash([0.02, 0.03]);
+    g.beginPath(); g.arc(0, 0, 1.32 * Rp, 0, 6.2832); g.stroke(); g.setLineDash([]); g.restore();
+    g.restore();
+
+    g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(0,6,12,0.55)'; g.lineWidth = 0.085; g.beginPath(); curve(up, false); g.stroke();
+    g.strokeStyle = 'rgba(0,6,12,0.85)'; g.lineWidth = 0.03; g.beginPath(); curve(up, false); g.stroke();
+    const us = g.createLinearGradient(0, 0.5, 0, 0.1);
+    us.addColorStop(0, 'rgba(0,0,0,0.62)'); us.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = us; g.fillRect(-1.1, 0.1, 2.2, 0.45);
+    const hx = -0.17 + 0.20 * ix, hy = 0.17 + iy * 0.5;
+    const bl = g.createRadialGradient(hx, hy, 0, hx, hy, 0.16);
+    bl.addColorStop(0, 'rgba(255,255,255,0.28)'); bl.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = bl; g.fillRect(hx - 0.2, hy - 0.2, 0.4, 0.4);
+    g.fillStyle = 'rgba(255,255,255,0.92)'; g.fillRect(hx - 0.06, hy - 0.04, 0.12, 0.08);
+    g.fillStyle = 'rgba(130,238,255,0.9)'; g.beginPath(); g.arc(0.20 + 0.2 * ix, -0.14 + iy * 0.5, 0.026, 0, 6.2832); g.fill();
+    g.restore();
+
+    g.lineCap = 'round'; g.lineJoin = 'round'; g.save();
+    g.shadowColor = 'rgba(70,215,235,0.9)'; g.shadowBlur = 10 * S;
+    g.strokeStyle = 'rgba(90,230,250,0.85)'; g.lineWidth = 0.011;
+    g.beginPath(); curve(up, false); g.stroke(); g.beginPath(); curve(low, false); g.stroke(); g.restore();
+  }
+
+  addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    tx = Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth * 0.45)));
+    ty = Math.max(-1, Math.min(1, (e.clientY - cy) / (innerHeight * 0.45)));
+    idle = false;
+  });
+  let idle = true, last = 0;
+  new ResizeObserver(() => { size(); if (reduce) draw(0); }).observe(cv);
+  size();
+  if (reduce) { draw(0); return; }
+  (function frame(now) {
+    const t = now / 1000, dt = Math.min(0.05, t - last); last = t;
+    if (idle) { tx = 0.7 * Math.sin(t * 0.45); ty = 0.25 * Math.sin(t * 0.31); }     // gentle look-around until the cursor moves
+    const k = 1 - Math.exp(-dt * 7);
+    gx += (tx - gx) * k; gy += (ty - gy) * k;
+    if (t > nextBlink) { blinkAt = t; nextBlink = t + 2.4 + Math.random() * 3.6; }
+    draw(t); requestAnimationFrame(frame);
+  })(performance.now());
+})();
+</script>
+
+</body></html>
