@@ -1,0 +1,148 @@
+.about {
+  background:
+    radial-gradient(700px 420px at 100% 20%, rgba(217, 181, 141, 0.18), transparent 55%),
+    var(--color-warm-white);
+}
+
+.about .about-wrapper {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(40px, 6vw, 72px);
+  align-items: center;
+}
+
+.about .about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about .kicker {
+  margin-bottom: 0;
+}
+
+.about h2 {
+  font-size: clamp(32px, 4.5vw, 46px);
+}
+
+.about .lead {
+  font-size: 19px;
+  line-height: 155%;
+  color: var(--text);
+  margin: 4px 0 0;
+}
+
+.about .body {
+  font-size: 16px;
+  line-height: 165%;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.about .about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.about .about-feature {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.about .about-feature-number {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sand);
+  flex-shrink: 0;
+  letter-spacing: 0.06em;
+}
+
+.about .about-feature h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.about .about-feature p {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 150%;
+  margin: 0;
+}
+
+.about .about-cta {
+  width: fit-content;
+  margin-top: 4px;
+}
+
+.about .about-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+
+.about .about-orb {
+  width: min(280px, 70vw);
+  height: min(280px, 70vw);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 40% 35%, #fff, var(--color-warm-white) 50%, var(--color-soft-beige));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  animation: orbFloat 6.5s ease-in-out infinite;
+}
+
+.about .about-orb svg {
+  width: 72%;
+  height: 72%;
+}
+
+.about .about-ring {
+  transform-origin: 100px 100px;
+  animation: aboutSpin 18s linear infinite;
+}
+
+.about .about-caption {
+  margin-top: 20px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes aboutSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 920px) {
+  .about .about-wrapper {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about .about-visual {
+    order: -1;
+    min-height: auto;
+  }
+
+  .about .about-cta {
+    width: 100%;
+  }
+}

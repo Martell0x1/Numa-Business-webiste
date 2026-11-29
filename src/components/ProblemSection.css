@@ -1,0 +1,65 @@
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.challenge-item {
+  padding: 36px 32px 36px 0;
+  border-bottom: 1px solid var(--border);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.challenge-item:nth-child(odd) {
+  padding-right: 40px;
+  border-right: 1px solid var(--border);
+}
+
+.challenge-item:nth-child(even) {
+  padding-left: 40px;
+}
+
+.challenge-item:hover {
+  transform: translateX(4px);
+}
+
+.challenge-item:nth-child(even):hover {
+  transform: translateX(4px);
+}
+
+.challenge-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--sand);
+  margin-bottom: 14px;
+}
+
+.challenge-item h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.challenge-item p {
+  color: var(--text-muted);
+  font-size: 15.5px;
+  line-height: 160%;
+  margin: 0;
+  max-width: 42ch;
+}
+
+@media (max-width: 720px) {
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-item,
+  .challenge-item:nth-child(odd),
+  .challenge-item:nth-child(even) {
+    padding: 28px 0;
+    border-right: none;
+  }
+}

@@ -1,0 +1,91 @@
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.component-card {
+  padding: 36px 28px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid transparent;
+  transition:
+    transform 0.4s var(--ease-spring),
+    border-color 0.3s ease,
+    box-shadow 0.35s var(--ease-out),
+    background 0.3s ease;
+}
+
+.component-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(217, 181, 141, 0.55);
+  box-shadow: var(--shadow);
+}
+
+.component-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--accent-bg), rgba(217, 181, 141, 0.22));
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.component-card:hover .component-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.component-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.component-card h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.component-card > p {
+  color: var(--text-muted);
+  font-size: 15.5px;
+  line-height: 160%;
+  margin: 0 0 22px;
+}
+
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.feature-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(217, 181, 141, 0.2);
+}
+
+@media (max-width: 900px) {
+  .component-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

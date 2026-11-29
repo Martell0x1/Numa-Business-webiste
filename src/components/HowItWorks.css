@@ -1,0 +1,82 @@
+.how-it-works {
+  background:
+    linear-gradient(180deg, var(--color-warm-white) 0%, var(--color-mist) 100%);
+}
+
+.how-it-works .process {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  list-style: none;
+  padding: 8px 0 0;
+  counter-reset: none;
+}
+
+.how-it-works .process::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 19px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--sand),
+    var(--border) 40%,
+    var(--accent)
+  );
+  border-radius: 2px;
+}
+
+.how-it-works .process-step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.how-it-works .process-step:last-child {
+  margin-bottom: 0;
+}
+
+.how-it-works .step-marker {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 6px rgba(33, 76, 50, 0.08), 0 8px 20px -8px rgba(23, 59, 39, 0.35);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.how-it-works .process-step:hover .step-marker {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 8px rgba(217, 181, 141, 0.25), 0 10px 24px -8px rgba(23, 59, 39, 0.4);
+}
+
+.how-it-works .step-content {
+  padding: 6px 0 8px;
+}
+
+.how-it-works .step-content h3 {
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.how-it-works .step-content p {
+  color: var(--text-muted);
+  font-size: 15.5px;
+  line-height: 155%;
+  margin: 0;
+}
