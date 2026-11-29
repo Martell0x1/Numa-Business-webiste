@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './Footer.css'
 
-const LOGO_SRC = '/assets/numa.jpeg'
+const LOGO_SRC = `${import.meta.env.BASE_URL}assets/numa.jpeg`
 
 const NAV_GROUPS = [
   {

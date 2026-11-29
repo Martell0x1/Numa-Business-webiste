@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import './Navbar.css'
 
-const LOGO_SRC = '/assets/numa.jpeg'
+const LOGO_SRC = `${import.meta.env.BASE_URL}assets/numa.jpeg`
 
 const NAV_LINKS = [
   { key: 'home', label: 'Home', href: '#hero' },

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import './Hero.css'
 
-const LOGO_MARK = '/assets/logo-mark.svg'
+const LOGO_MARK = `${import.meta.env.BASE_URL}assets/logo-mark.svg`
 
 const INSIGHTS = [
   { text: 'Heartbeat is normal', source: 'Wearable IoT', level: 'normal', icon: 'heart' },
