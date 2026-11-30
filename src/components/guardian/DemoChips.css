@@ -1,0 +1,64 @@
+.demo-chips {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demo-chips-label {
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(23, 59, 39, 0.45);
+}
+
+.demo-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demo-chip {
+  appearance: none;
+  border: 1px solid rgba(33, 76, 50, 0.14);
+  background: rgba(250, 249, 246, 0.92);
+  color: var(--color-deep-forest);
+  font-size: 12.5px;
+  font-weight: 650;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.demo-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(33, 76, 50, 0.28);
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-chip:focus-visible {
+  outline: 3px solid var(--sand);
+  outline-offset: 2px;
+}
+
+.demo-chip.is-active {
+  background: var(--color-forest);
+  color: #faf9f6;
+  border-color: transparent;
+}
+
+.demo-chip.is-danger.is-active {
+  background: #c96b55;
+}
+
+.demo-chip--resume {
+  background: rgba(217, 181, 141, 0.35);
+  border-color: rgba(217, 181, 141, 0.55);
+}

@@ -1,6 +1,6 @@
 .guardian-eye {
   position: relative;
-  width: min(100%, 460px);
+  width: min(100%, 520px);
   margin-inline: auto;
   display: flex;
   flex-direction: column;
@@ -10,11 +10,105 @@
 .guardian-eye-stage {
   position: relative;
   width: 100%;
+  aspect-ratio: 1.05 / 1;
   overflow: visible;
 }
 
+.guardian-eye-core {
+  position: absolute;
+  inset: 16% 18% 20% 18%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guardian-eye-core .eye-renderer {
+  width: 100%;
+  height: 100%;
+}
+
+/* —— Severity reaction ring —— */
+.guardian-reaction-ring {
+  position: absolute;
+  inset: 14% 16%;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.guardian-reaction-ring-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(63, 107, 78, 0.28);
+  box-shadow: 0 0 0 8px rgba(63, 107, 78, 0.04);
+  transition:
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    transform 0.6s ease;
+}
+
+.severity-idle .guardian-reaction-ring-core,
+.severity-normal .guardian-reaction-ring-core {
+  border-color: rgba(63, 107, 78, 0.35);
+  box-shadow: 0 0 0 10px rgba(63, 107, 78, 0.06);
+  animation: ringBreath 3.6s ease-in-out infinite;
+}
+
+.severity-warning .guardian-reaction-ring-core {
+  border-color: rgba(196, 138, 58, 0.65);
+  box-shadow:
+    0 0 0 10px rgba(196, 138, 58, 0.1),
+    0 0 24px rgba(196, 138, 58, 0.18);
+  animation: none;
+}
+
+.severity-danger .guardian-reaction-ring-core {
+  border-color: rgba(224, 122, 95, 0.7);
+  box-shadow:
+    0 0 0 10px rgba(224, 122, 95, 0.12),
+    0 0 28px rgba(224, 122, 95, 0.22);
+  animation: none;
+}
+
+.guardian-reaction-ripple {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(224, 122, 95, 0.55);
+  animation: coralRipple 1.1s ease-out 1;
+  pointer-events: none;
+}
+
+@keyframes ringBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 0.72;
+  }
+}
+
+@keyframes coralRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+/* —— Status pill —— */
 .guardian-status {
-  margin-top: 4px;
+  margin-top: 10px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -31,6 +125,10 @@
   backdrop-filter: blur(10px);
   z-index: 6;
   white-space: nowrap;
+  transition:
+    color 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
 }
 
 .guardian-status-dot {
@@ -40,6 +138,38 @@
   background: var(--color-forest);
   box-shadow: 0 0 10px var(--color-forest);
   animation: guardianPulse 2.4s ease-in-out infinite;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.guardian-status.severity-normal .guardian-status-dot,
+.guardian-status.severity-idle .guardian-status-dot {
+  background: #3f6b4e;
+  box-shadow: 0 0 10px rgba(63, 107, 78, 0.7);
+  animation: guardianPulse 2.8s ease-in-out infinite;
+}
+
+.guardian-status.severity-warning {
+  color: #8a5a18;
+  border-color: rgba(196, 138, 58, 0.28);
+  background: rgba(255, 248, 236, 0.95);
+}
+
+.guardian-status.severity-warning .guardian-status-dot {
+  background: #c48a3a;
+  box-shadow: 0 0 10px rgba(196, 138, 58, 0.7);
+  animation: none;
+}
+
+.guardian-status.severity-danger {
+  color: #9a4634;
+  border-color: rgba(224, 122, 95, 0.3);
+  background: rgba(255, 244, 240, 0.96);
+}
+
+.guardian-status.severity-danger .guardian-status-dot {
+  background: #e07a5f;
+  box-shadow: 0 0 12px rgba(224, 122, 95, 0.75);
+  animation: guardianPulse 1.2s ease-in-out infinite;
 }
 
 @keyframes guardianPulse {
@@ -54,18 +184,30 @@
   }
 }
 
-.guardian-eye.is-reduced .guardian-status-dot {
-  animation: none;
+.guardian-eye.is-reduced .guardian-status-dot,
+.guardian-eye.is-reduced .guardian-reaction-ring-core,
+.guardian-eye.is-reduced .guardian-reaction-ripple {
+  animation: none !important;
 }
 
 @media (max-width: 720px) {
   .guardian-eye {
-    width: min(100%, 360px);
+    width: min(100%, 380px);
+  }
+
+  .guardian-eye-stage {
+    aspect-ratio: 1 / 1.02;
+  }
+
+  .guardian-eye-core {
+    inset: 18% 20% 22% 20%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .guardian-status-dot {
-    animation: none;
+  .guardian-status-dot,
+  .guardian-reaction-ring-core,
+  .guardian-reaction-ripple {
+    animation: none !important;
   }
 }

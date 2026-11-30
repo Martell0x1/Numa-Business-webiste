@@ -1,0 +1,135 @@
+.phone-notify {
+  position: absolute;
+  right: -4%;
+  bottom: 2%;
+  z-index: 7;
+  width: 92px;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.35s ease;
+}
+
+.phone-notify.is-lit {
+  opacity: 1;
+}
+
+.phone-notify-path {
+  position: absolute;
+  left: -54px;
+  top: -78px;
+  width: 80px;
+  height: 120px;
+  overflow: visible;
+}
+
+.phone-notify-line {
+  stroke: rgba(33, 76, 50, 0.2);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.phone-notify.is-lit .phone-notify-line {
+  stroke: rgba(224, 122, 95, 0.55);
+  stroke-dasharray: none;
+}
+
+.phone-notify-pulse {
+  fill: #e07a5f;
+  filter: drop-shadow(0 0 3px rgba(224, 122, 95, 0.8));
+}
+
+.phone-mock {
+  width: 72px;
+  height: 118px;
+  margin-left: auto;
+  border-radius: 14px;
+  padding: 6px;
+  background: linear-gradient(160deg, #2a4532, #173b27);
+  box-shadow:
+    0 12px 28px rgba(23, 59, 39, 0.22),
+    inset 0 0 0 1px rgba(250, 249, 246, 0.12);
+}
+
+.phone-mock-notch {
+  width: 28px;
+  height: 4px;
+  margin: 2px auto 6px;
+  border-radius: 999px;
+  background: rgba(250, 249, 246, 0.22);
+}
+
+.phone-mock-screen {
+  height: calc(100% - 14px);
+  border-radius: 9px;
+  background: #faf9f6;
+  padding: 8px 6px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.phone-idle {
+  width: 100%;
+  text-align: center;
+  margin-top: 28px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(23, 59, 39, 0.35);
+}
+
+.phone-banner {
+  width: 100%;
+  padding: 6px;
+  border-radius: 7px;
+  background: rgba(224, 122, 95, 0.12);
+  border: 1px solid rgba(224, 122, 95, 0.22);
+  color: #173b27;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phone-notify.is-enter .phone-banner,
+.phone-notify.is-shown .phone-banner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.phone-notify.is-exit .phone-banner {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.phone-banner-app {
+  display: block;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #e07a5f;
+  margin-bottom: 3px;
+}
+
+.phone-banner strong {
+  display: block;
+  font-size: 8px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+@media (max-width: 720px) {
+  .phone-notify {
+    width: 78px;
+    right: -2%;
+  }
+
+  .phone-mock {
+    width: 62px;
+    height: 102px;
+  }
+}
