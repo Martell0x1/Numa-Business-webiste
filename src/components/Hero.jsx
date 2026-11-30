@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import GuardianEye from './guardian/GuardianEye'
 import './Hero.css'
 
-const LOGO_MARK = `${import.meta.env.BASE_URL}assets/logo-mark.svg`
+const LOGO_MARK = `${import.meta.env.BASE_URL}mini_logo.png`
 
 export default function Hero() {
   const [reducedMotion, setReducedMotion] = useState(

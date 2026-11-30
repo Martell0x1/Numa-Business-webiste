@@ -3,47 +3,48 @@ import { Link } from 'react-router-dom'
 import { useReveal } from '../hooks/useReveal'
 import './About.css'
 
-const asset = (file) => `${import.meta.env.BASE_URL}assets/${encodeURI(file)}`
+const originalPhoto = (file) =>
+  `${import.meta.env.BASE_URL}assets/original/${file}`
 
 const TEAM = [
   {
     name: 'Marawan Zein',
-    roles: ['Backend Developer', 'IoT', 'DevOps'],
+    roles: ['Backend Engineer', 'Embedded Systems Engineer'],
     initials: 'MZ',
     tone: 'forest',
-    photo: asset('marwan-zein.jpg'),
+    photo: originalPhoto('marwan-zein.jpg'),
     linkedin: 'https://www.linkedin.com/in/marawan-zein/',
   },
   {
     name: 'Mohamed Akram Ali',
-    roles: ['AI Engineer'],
+    roles: ['AI/ML Engineer'],
     initials: 'MA',
     tone: 'sand',
-    photo: asset('Mohamed Akram Ali.jpg'),
+    photo: originalPhoto('mohamed-akram-ali.jpg'),
     linkedin: 'https://www.linkedin.com/in/mohamed-akram-ali/',
   },
   {
     name: 'Khaled Nabil',
-    roles: ['AI Engineer'],
+    roles: ['AI/ML Engineer'],
     initials: 'KN',
     tone: 'mist',
-    photo: asset('Khaled Nabil Fathy Mohamed .jpeg'),
+    photo: originalPhoto('khaled-nabil.jpg'),
     linkedin: 'https://www.linkedin.com/in/khaled-nabil619/',
   },
   {
     name: 'Loubid Al Boghdady',
-    roles: ['AI Engineer', 'Flutter Developer'],
+    roles: ['AI/ML Engineer', 'Flutter Developer'],
     initials: 'LA',
     tone: 'forest',
-    photo: asset('Loubid Alboghdady.jpg'),
+    photo: originalPhoto('loubid-alboghdady.jpg'),
     linkedin: 'https://www.linkedin.com/in/loubid-alboghdady-5657b935a/',
   },
   {
     name: 'Omar',
-    roles: ['Backend Developer', 'DevOps'],
+    roles: ['Backend Engineer', 'DevOps'],
     initials: 'OM',
     tone: 'sand',
-    photo: asset('Omar Mohamed.jpg'),
+    photo: originalPhoto('omar-mohamed.jpg'),
     linkedin: 'https://www.linkedin.com/in/omarioooo/',
   },
   {
@@ -51,23 +52,23 @@ const TEAM = [
     roles: ['Data Engineer'],
     initials: 'YZ',
     tone: 'mist',
-    photo: asset('Yahya Mahmoud Zakaria.jpg'),
+    photo: originalPhoto('yahya-zakaria.jpg'),
     linkedin: 'https://www.linkedin.com/in/yahya-zakaria-82419621a/',
   },
   {
     name: 'Mustafa Ashraf Saad',
-    roles: ['Front End Developer'],
+    roles: ['Full Stack Engineer'],
     initials: 'MS',
     tone: 'forest',
-    photo: asset('mostafa_ashraf.jpeg'),
+    photo: originalPhoto('mostafa-ashraf.jpg'),
     linkedin: 'https://www.linkedin.com/in/mustafaashrafsaad/',
   },
   {
     name: 'Muhammed Moghazy',
-    roles: ['Media', 'Testing'],
+    roles: ['Software Testing Engineer', 'Marketing'],
     initials: 'MG',
     tone: 'sand',
-    photo: asset('Muhammed Moghazy.png'),
+    photo: originalPhoto('muhammed-moghazy.jpg'),
     linkedin: 'https://www.linkedin.com/in/muhammed-moghazy-68316129b/',
   },
 ]
@@ -75,22 +76,22 @@ const TEAM = [
 const SOCIALS = [
   {
     name: 'TikTok',
-    handle: '@numa.care',
-    href: '#',
+    handle: '@numa.fcds',
+    href: 'https://www.tiktok.com/@numa.fcds?lang=en-GB',
     className: 'social-tiktok',
     label: 'Watch our stories',
   },
   {
     name: 'Facebook',
     handle: 'Numa Infant Care',
-    href: '#',
+    href: 'https://www.facebook.com/profile.php?id=61596895389103',
     label: 'Join the community',
     className: 'social-facebook',
   },
   {
     name: 'Instagram',
-    handle: '@numa.care',
-    href: '#',
+    handle: '@numa.fcds',
+    href: 'https://www.instagram.com/numa.fcds/',
     label: 'See the journey',
     className: 'social-instagram',
   },
@@ -127,13 +128,31 @@ function SocialIcon({ name }) {
   )
 }
 
+function LinkedInGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.84v1.98h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.2 0-2.53 1.71-2.53 3.48V23h-4V8.5z"
+      />
+    </svg>
+  )
+}
+
 function MemberPhoto({ member }) {
   if (member.photo) {
     return (
       <img
         src={member.photo}
         alt=""
-        className="team-photo-img"
+        className={[
+          'team-photo-img',
+          member.photoFit === 'contain' ? 'team-photo-img--contain' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        width={720}
+        height={960}
         loading="lazy"
         decoding="async"
       />
@@ -143,50 +162,78 @@ function MemberPhoto({ member }) {
 }
 
 export default function About() {
-  const [heroOpacity, setHeroOpacity] = useState(1)
-  const [heroScale, setHeroScale] = useState(1)
+  const [heroProgress, setHeroProgress] = useState(0)
   const heroRef = useRef(null)
   const headerRef = useReveal()
   const teamRef = useReveal()
   const socialRef = useReveal()
 
   useEffect(() => {
+    let frame = 0
     const onScroll = () => {
-      const el = heroRef.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const fadeDistance = Math.max(rect.height * 0.75, 1)
-      const progress = Math.min(Math.max(-rect.top / fadeDistance, 0), 1)
-      setHeroOpacity(1 - progress * 0.92)
-      setHeroScale(1 + progress * 0.08)
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const el = heroRef.current
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        const fadeDistance = Math.max(rect.height * 0.85, 1)
+        const progress = Math.min(Math.max(-rect.top / fadeDistance, 0), 1)
+        setHeroProgress(progress)
+      })
     }
 
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
+  const visualStyle = {
+    opacity: 1 - heroProgress * 0.95,
+    transform: `translate3d(0, ${heroProgress * -8}%, 0) scale(${1 + heroProgress * 0.12})`,
+    filter: `blur(${heroProgress * 10}px) saturate(${1 - heroProgress * 0.35})`,
+  }
+
+  const contentStyle = {
+    opacity: 1 - heroProgress * 0.55,
+    transform: `translate3d(0, ${heroProgress * 28}px, 0)`,
+  }
+
   return (
     <div className="about-page">
       <section className="about-hero" ref={heroRef} aria-label="About Numa team">
-        <div
-          className="about-hero-visual"
-          style={{ opacity: heroOpacity, transform: `scale(${heroScale})` }}
-          aria-hidden="true"
-        >
+        <div className="about-hero-visual" style={visualStyle} aria-hidden="true">
           <div className="about-hero-photo">
             <div className="about-hero-collage">
-              {TEAM.slice(0, 8).map((member) => (
+              {TEAM.map((member, idx) => (
                 <div
                   key={member.name}
                   className={`about-hero-tile tone-${member.tone}`}
+                  style={{ '--tile-i': idx }}
                 >
                   {member.photo ? (
-                    <img src={member.photo} alt="" className="about-hero-tile-img" />
+                    <img
+                      src={member.photo}
+                      alt=""
+                      className={[
+                        'about-hero-tile-img',
+                        member.photoFit === 'contain'
+                          ? 'about-hero-tile-img--contain'
+                          : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      width={720}
+                      height={960}
+                      loading={idx < 4 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
                   ) : (
                     <span>{member.initials}</span>
                   )}
@@ -197,7 +244,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="container about-hero-content">
+        <div className="container about-hero-content" style={contentStyle}>
           <span className="kicker">The team</span>
           <h1>
             Built by people
@@ -213,7 +260,11 @@ export default function About() {
           </a>
         </div>
 
-        <div className="about-scroll-hint" aria-hidden="true">
+        <div
+          className="about-scroll-hint"
+          style={{ opacity: Math.max(0, 1 - heroProgress * 2.2) }}
+          aria-hidden="true"
+        >
           <span>Scroll</span>
           <span className="about-scroll-line" />
         </div>
@@ -243,7 +294,10 @@ export default function About() {
               >
                 <div className="team-photo" aria-hidden="true">
                   <MemberPhoto member={member} />
-                  <span className="team-photo-ring" />
+                  <span className="team-photo-shade" />
+                  <span className="team-linkedin" aria-hidden="true">
+                    <LinkedInGlyph />
+                  </span>
                 </div>
                 <div className="team-body">
                   <h3>{member.name}</h3>
@@ -276,7 +330,9 @@ export default function About() {
                 key={social.name}
                 href={social.href}
                 className={`social-card ${social.className}`}
-                aria-label={`${social.name} (placeholder)`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${social.name}: ${social.handle}`}
               >
                 <div className="social-card-icon">
                   <SocialIcon name={social.name} />

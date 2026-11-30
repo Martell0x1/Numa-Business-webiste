@@ -5,41 +5,46 @@
 /* —— Hero with fading photo —— */
 .about-hero {
   position: relative;
-  min-height: 100svh;
+  min-height: 128svh;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
   overflow: hidden;
   isolation: isolate;
-  background: var(--color-deep-forest);
+  background:
+    radial-gradient(900px 520px at 85% 8%, rgba(217, 181, 141, 0.18), transparent 55%),
+    var(--color-deep-forest);
 }
 
 .about-hero-visual {
   position: absolute;
   inset: 0;
   z-index: 0;
-  will-change: opacity, transform;
-  transform-origin: center center;
-  transition: opacity 0.05s linear;
+  will-change: opacity, transform, filter;
+  transform-origin: center 35%;
   pointer-events: none;
 }
 
 .about-hero-photo {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(72px, 10vh, 110px) clamp(16px, 3vw, 36px) 0;
 }
 
 .about-hero-collage {
-  position: absolute;
-  inset: 0;
+  width: min(1180px, 100%);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 10px;
-  padding: 72px 24px 140px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px);
 }
 
 .about-hero-tile {
-  border-radius: 22px;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: clamp(16px, 2vw, 24px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,9 +53,21 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   color: rgba(250, 249, 246, 0.88);
-  box-shadow: inset 0 0 0 1px rgba(250, 249, 246, 0.08);
+  box-shadow:
+    0 18px 40px rgba(10, 24, 16, 0.28),
+    inset 0 0 0 1px rgba(250, 249, 246, 0.1);
   overflow: hidden;
-  position: relative;
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  animation: heroTileIn 0.9s var(--ease-spring) forwards;
+  animation-delay: calc(0.08s * var(--tile-i, 0) + 0.12s);
+}
+
+@keyframes heroTileIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .about-hero-tile-img {
@@ -59,7 +76,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center 12%;
+}
+
+.about-hero-tile-img--contain {
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 6% 8% 0;
+  box-sizing: border-box;
 }
 
 .about-hero-tile.tone-forest {
@@ -83,17 +107,26 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(23, 59, 39, 0.35) 0%, rgba(23, 59, 39, 0.55) 45%, rgba(23, 59, 39, 0.92) 100%),
-    radial-gradient(700px 480px at 80% 10%, rgba(217, 181, 141, 0.22), transparent 60%);
+    linear-gradient(
+      180deg,
+      rgba(23, 59, 39, 0.12) 0%,
+      rgba(23, 59, 39, 0.08) 38%,
+      rgba(23, 59, 39, 0.42) 62%,
+      rgba(23, 59, 39, 0.88) 82%,
+      rgba(23, 59, 39, 0.97) 100%
+    ),
+    radial-gradient(780px 460px at 82% 6%, rgba(217, 181, 141, 0.2), transparent 58%);
+  pointer-events: none;
 }
 
 .about-hero-content {
   position: relative;
   z-index: 2;
-  padding: 0 24px 96px;
+  padding: 0 24px clamp(88px, 12vh, 128px);
   max-width: 720px;
   margin: 0;
   margin-right: auto;
+  will-change: opacity, transform;
 }
 
 .about-hero .kicker {
@@ -134,6 +167,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(250, 249, 246, 0.55);
+  transition: opacity 0.2s ease;
 }
 
 .about-scroll-line {
@@ -151,39 +185,43 @@
 /* —— Team grid —— */
 .about-team {
   background:
-    radial-gradient(800px 420px at 10% 0%, rgba(217, 181, 141, 0.2), transparent 55%),
+    radial-gradient(900px 480px at 8% 0%, rgba(217, 181, 141, 0.22), transparent 55%),
+    radial-gradient(700px 420px at 92% 18%, rgba(33, 76, 50, 0.06), transparent 50%),
     var(--color-warm-white);
 }
 
 .team-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 22px;
 }
 
 .team-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px 18px 22px;
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid transparent;
+  gap: 14px;
+  padding: 10px 10px 18px;
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(250, 249, 246, 0.72));
+  border: 1px solid rgba(33, 76, 50, 0.08);
   text-decoration: none;
   color: inherit;
   cursor: pointer;
+  box-shadow: 0 10px 28px rgba(23, 59, 39, 0.05);
   transition:
-    transform 0.4s var(--ease-spring),
+    transform 0.45s var(--ease-spring),
     box-shadow 0.35s var(--ease-out),
     border-color 0.3s ease,
     background 0.3s ease;
 }
 
 .team-card:hover {
-  transform: translateY(-6px);
-  background: rgba(255, 255, 255, 0.92);
-  border-color: var(--border);
-  box-shadow: var(--shadow);
+  transform: translateY(-8px);
+  border-color: rgba(33, 76, 50, 0.16);
+  box-shadow: 0 22px 44px rgba(23, 59, 39, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 249, 246, 0.9));
 }
 
 .team-card:focus-visible {
@@ -193,12 +231,15 @@
 
 .team-photo {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
+  width: 100%;
   border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(233, 216, 197, 0.55), rgba(217, 181, 141, 0.35));
 }
 
 .team-photo-img {
@@ -207,8 +248,83 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center 12%;
   z-index: 1;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.team-photo-img--contain {
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 8% 6% 0;
+  box-sizing: border-box;
+}
+
+.team-card:hover .team-photo-img {
+  transform: scale(1.04);
+}
+
+.team-card:hover .team-photo-img--contain {
+  transform: scale(1.03) translateY(-2%);
+}
+
+.team-photo-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 58%, rgba(23, 59, 39, 0.28) 100%),
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 55%);
+  opacity: 0.85;
+  transition: opacity 0.35s ease;
+}
+
+.team-photo:has(.team-photo-img--contain) .team-photo-shade {
+  background:
+    linear-gradient(180deg, transparent 70%, rgba(23, 59, 39, 0.18) 100%);
+  opacity: 0.7;
+}
+
+.team-card:hover .team-photo-shade {
+  opacity: 1;
+}
+
+.team-linkedin {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(23, 59, 39, 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 18px rgba(23, 59, 39, 0.22);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s var(--ease-spring),
+    background 0.25s ease;
+}
+
+.team-linkedin svg {
+  width: 16px;
+  height: 16px;
+}
+
+.team-card:hover .team-linkedin,
+.team-card:focus-visible .team-linkedin {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.team-card:hover .team-linkedin {
+  background: #0a66c2;
 }
 
 .team-card.tone-forest .team-photo {
@@ -237,31 +353,13 @@
   color: var(--color-deep-forest);
 }
 
-.team-photo-ring {
-  position: absolute;
-  inset: 14%;
-  border-radius: 50%;
-  border: 1.5px solid rgba(250, 249, 246, 0.22);
-  animation: teamRing 8s linear infinite;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.team-photo:has(.team-photo-img) .team-photo-ring {
-  display: none;
-}
-
-.team-card.tone-sand .team-photo-ring,
-.team-card.tone-mist .team-photo-ring {
-  border-color: rgba(33, 76, 50, 0.18);
-}
-
-@keyframes teamRing {
-  to { transform: rotate(360deg); }
+.team-body {
+  padding: 2px 8px 0;
 }
 
 .team-body h3 {
-  font-size: 20px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
   margin: 0 0 10px;
 }
 
@@ -275,17 +373,22 @@
 }
 
 .team-roles li {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-muted);
   background: var(--accent-bg);
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: var(--radius-full);
 }
 
 .team-card.tone-sand .team-roles li {
   background: rgba(217, 181, 141, 0.22);
+  color: var(--color-deep-forest);
+}
+
+.team-card.tone-mist .team-roles li {
+  background: rgba(33, 76, 50, 0.08);
   color: var(--color-deep-forest);
 }
 
@@ -374,22 +477,23 @@
 
 .social-tiktok {
   background:
-    radial-gradient(420px 220px at 100% 0%, rgba(254, 44, 85, 0.35), transparent 55%),
-    radial-gradient(360px 200px at 0% 100%, rgba(37, 244, 238, 0.28), transparent 50%),
-    #111111;
+    radial-gradient(420px 220px at 100% 0%, rgba(254, 44, 85, 0.45), transparent 55%),
+    radial-gradient(360px 200px at 0% 100%, rgba(37, 244, 238, 0.35), transparent 50%),
+    linear-gradient(145deg, #1a1a1a, #0a0a0a);
 }
 
 .social-facebook {
   background:
-    radial-gradient(480px 260px at 100% 0%, rgba(233, 216, 197, 0.35), transparent 55%),
-    linear-gradient(145deg, #3F6B4E, #214C32);
+    radial-gradient(420px 220px at 100% 0%, rgba(134, 192, 255, 0.45), transparent 55%),
+    radial-gradient(360px 200px at 0% 100%, rgba(10, 70, 180, 0.4), transparent 50%),
+    linear-gradient(145deg, #3b82f6, #1877F2 45%, #0d5bb5);
 }
 
 .social-instagram {
   background:
-    radial-gradient(circle at 18% 115%, rgba(250, 249, 246, 0.45) 0%, transparent 40%),
-    radial-gradient(circle at 88% 8%, rgba(217, 181, 141, 0.7) 0%, transparent 48%),
-    linear-gradient(145deg, #C9A882, #D9B58D 42%, #7A8F7C 78%, #405944);
+    radial-gradient(380px 220px at 100% 0%, rgba(252, 175, 69, 0.55), transparent 50%),
+    radial-gradient(340px 200px at 0% 100%, rgba(131, 58, 180, 0.5), transparent 55%),
+    linear-gradient(145deg, #f58529, #dd2a7b 48%, #8134af 78%, #515bd4);
 }
 
 .about-back {
@@ -401,23 +505,44 @@
 @media (max-width: 980px) {
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
 
   .social-grid {
     grid-template-columns: 1fr;
   }
 
+  .about-hero {
+    min-height: 150svh;
+  }
+
+  .about-hero-photo {
+    padding-top: 88px;
+  }
+
   .about-hero-collage {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(4, 1fr);
-    padding: 80px 16px 180px;
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 }
 
 @media (max-width: 560px) {
   .team-grid {
     grid-template-columns: 1fr;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+
+  .team-card {
+    padding: 10px 10px 16px;
+  }
+
+  .about-hero {
+    min-height: 168svh;
+  }
+
+  .about-hero-photo {
+    padding-top: 76px;
   }
 
   .about-hero-content {
@@ -427,16 +552,44 @@
   .about-hero h1 {
     font-size: clamp(36px, 10vw, 48px);
   }
+
+  .team-linkedin {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-hero-visual {
+  .about-hero-visual,
+  .about-hero-content,
+  .about-scroll-hint {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 
-  .about-scroll-line,
-  .team-photo-ring {
+  .about-hero-tile {
+    opacity: 1;
+    transform: none;
     animation: none !important;
+  }
+
+  .about-scroll-line {
+    animation: none !important;
+  }
+
+  .team-card,
+  .team-photo-img,
+  .team-linkedin,
+  .team-photo-shade {
+    transition: none !important;
+  }
+
+  .team-card:hover {
+    transform: none;
+  }
+
+  .team-card:hover .team-photo-img {
+    transform: none;
   }
 }

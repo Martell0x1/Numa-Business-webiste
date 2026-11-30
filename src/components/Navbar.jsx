@@ -21,6 +21,10 @@ function Navbar() {
     setIsOpen(false)
   }, [])
 
+  const toggleMenu = useCallback(() => {
+    setIsOpen((prev) => !prev)
+  }, [])
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
@@ -43,6 +47,16 @@ function Navbar() {
     }
   }, [isOpen])
 
+  // Close drawer when crossing back to desktop layout
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 921px)')
+    const onChange = (e) => {
+      if (e.matches) setIsOpen(false)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
   useEffect(() => {
     if (!location.hash) return undefined
     const id = location.hash.replace('#', '')
@@ -57,62 +71,69 @@ function Navbar() {
       className={`navbar ${scrolled ? 'is-scrolled' : ''} ${isOpen ? 'is-menu-open' : ''}`}
       aria-label="Main navigation"
     >
-      <div className="navbar-inner container">
-        <div className="navbar-brand">
-          <Link to="/" className="logo-link" aria-label="Numa Home" onClick={closeMenu}>
-            <img src={LOGO_SRC} alt="Numa" className="logo-img" width="120" height="40" />
-          </Link>
-        </div>
+      {/* Surface holds blur; mobile panel is a sibling so position:fixed can use the viewport */}
+      <div className="navbar-surface">
+        <div className="navbar-inner container">
+          <div className="navbar-brand">
+            <Link to="/" className="logo-link" aria-label="Numa Home" onClick={closeMenu}>
+              <img src={LOGO_SRC} alt="Numa" className="logo-img" width="120" height="40" />
+            </Link>
+          </div>
 
-        <div className="navbar-desktop">
-          <ul className="nav-list">
-            {NAV_LINKS.map((link) => (
-              <li key={link.key} className="nav-item">
-                {link.to.startsWith('/#') || link.to === '/' ? (
-                  <Link
-                    className={`nav-link ${
-                      link.to === '/' && location.pathname === '/' && !location.hash
-                        ? 'is-open'
-                        : ''
-                    }`}
-                    to={link.to}
-                    onClick={closeMenu}
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <NavLink
-                    className={({ isActive }) => `nav-link ${isActive ? 'is-open' : ''}`}
-                    to={link.to}
-                    onClick={closeMenu}
-                  >
-                    {link.label}
-                  </NavLink>
-                )}
-              </li>
-            ))}
-          </ul>
-          <Link to="/about" className="btn btn--primary cta-btn" onClick={closeMenu}>
-            Meet the team
-          </Link>
-        </div>
+          <div className="navbar-desktop">
+            <ul className="nav-list">
+              {NAV_LINKS.map((link) => (
+                <li key={link.key} className="nav-item">
+                  {link.to.startsWith('/#') || link.to === '/' ? (
+                    <Link
+                      className={`nav-link ${
+                        link.to === '/' && location.pathname === '/' && !location.hash
+                          ? 'is-open'
+                          : ''
+                      }`}
+                      to={link.to}
+                      onClick={closeMenu}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <NavLink
+                      className={({ isActive }) => `nav-link ${isActive ? 'is-open' : ''}`}
+                      to={link.to}
+                      onClick={closeMenu}
+                    >
+                      {link.label}
+                    </NavLink>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <Link to="/about" className="btn btn--primary cta-btn" onClick={closeMenu}>
+              Meet the team
+            </Link>
+          </div>
 
-        <button
-          className={`navbar-toggle ${isOpen ? 'is-open' : ''}`}
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen((prev) => !prev)}
-        >
-          <span className="bar" />
-          <span className="bar" />
-          <span className="bar" />
-        </button>
+          <button
+            type="button"
+            className={`navbar-toggle ${isOpen ? 'is-open' : ''}`}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls="navbar-mobile-menu"
+            onClick={toggleMenu}
+          >
+            <span className="bar" />
+            <span className="bar" />
+            <span className="bar" />
+          </button>
+        </div>
       </div>
 
       <div
+        id="navbar-mobile-menu"
         className={`navbar-mobile ${isOpen ? 'is-open' : ''}`}
         role="navigation"
         aria-label="Mobile navigation"
+        aria-hidden={!isOpen}
       >
         <div className="navbar-mobile-inner container">
           <ul className="mobile-list">
@@ -131,6 +152,15 @@ function Navbar() {
           </ul>
         </div>
       </div>
+
+      {isOpen ? (
+        <button
+          type="button"
+          className="navbar-backdrop"
+          aria-label="Close menu"
+          onClick={closeMenu}
+        />
+      ) : null}
     </nav>
   )
 }
